@@ -1,0 +1,23 @@
+{
+  "skill_name": "openclaw-observer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How are my OpenClaw agents doing? Give me a quick health check — I want to see what's running, what's eating tokens, and if anything looks off.",
+      "expected_output": "Should collect JSON data from openclaw health/status/sessions CLI commands, run generate_dashboard.py, produce an HTML dashboard, present it to the user, and give a verbal summary highlighting channel health issues (all stopped), token-heavy agents (main at 6M+), heartbeat status (only main enabled), and any aborted sessions.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Show me my openclaw dashboard — specifically I want to know which models are being used the most and whether any sessions got aborted recently.",
+      "expected_output": "Should generate the full dashboard and in the verbal summary specifically highlight the Model Distribution section (haiku-4-5 leading at 96 sessions, sonnet-4-6 at 69, opus-4-6 at 48) and call out any sessions with abortedLastRun: true. Should note the session table has a Status column showing OK/ABORTED.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm worried about token costs on my openclaw setup. Can you show me which agents are burning through the most tokens and suggest if anything needs attention?",
+      "expected_output": "Should generate the dashboard and provide analysis of token usage: main agent at 6.19M tokens (by far highest), email at 831.9K, research at 458.8K. Should flag main agent as a potential cost concern, suggest checking if sessions need compaction, and note that creative has 0 tokens (possibly unused). Should reference the Token Usage by Agent bar chart in the dashboard.",
+      "files": []
+    }
+  ]
+}

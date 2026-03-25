@@ -1,0 +1,21 @@
+# OpenClaw Observer
+
+## What
+A Claude CoWork/Code skill that generates an interactive HTML observability dashboard for OpenClaw multi-agent deployments. Shows channel health, agent status, token usage, session activity, model distribution, and error detection — all from three CLI commands rendered into a single self-contained HTML file.
+
+## Install
+git clone https://github.com/zurbrick/OpenClaw-Observer-for-Claude-CoWork.git ~/.claude/skills/openclaw-observer
+
+## Capabilities
+- Generate interactive dark-themed HTML dashboard from openclaw CLI JSON output
+- Monitor channel health (Telegram, Discord, iMessage, Slack, WhatsApp)
+- Track token usage and cost across all agents with bar charts
+- Surface aborted sessions, stale sessions, and context window limits
+- Show model distribution (Claude, GPT, Qwen, etc.)
+- Agent cards with heartbeat status, session counts, token totals
+- Filterable session table with 50 most recent sessions
+- Proactive red/yellow/green flag interpretation
+- No external dependencies — Python 3.8+ stdlib only
+
+## Platform
+Claude CoWork, Claude Code (requires Desktop Commander MCP for terminal access)
